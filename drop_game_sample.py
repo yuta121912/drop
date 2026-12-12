@@ -1,14 +1,14 @@
 import pyxel
 
 pyxel.init(250, 200, title="apples")
-
+pyxel.load("my_drop_game.pyxres")
 apples = [
     {"x": 30, "y": 10, "speed": 1, "score": 10, "alive": True},
     {"x": 80, "y": 20, "speed": 1.5, "score": 10, "alive": True}
 ]
 
-player = {"x": 10, "y": pyxel.height - 25, "w": 15, "h": 20, "speed": 2}
-
+player = {"x": 10, "y": pyxel.height - 25, "w": 15, "h": 20, "speed": 3}
+timer = 1200
 score = 0
 
 # 当たり判定を調べる関数
@@ -22,8 +22,23 @@ def is_hit(player, apple):
         return False
 
 def update():
-    global apples, score
+    global apples, score, timer
 
+    if timer <= 0:
+        return
+            
+    timer -= 1
+    
+    if timer % 30 == 0:
+        new_apple = {
+            "x": pyxel.rndi(0, pyxel.width - 10),
+            "y": 0,
+            "speed": pyxel.rndf(1, 3),
+            "score": 10,
+            "alive": True
+        }
+        apples.append(new_apple)
+    
     # プレイヤーの移動
     # 右移動
     if pyxel.btn(pyxel.KEY_RIGHT):
@@ -32,6 +47,15 @@ def update():
     # 左移動
     if pyxel.btn(pyxel.KEY_LEFT):
         player["x"] -= player["speed"]
+
+
+    if pyxel.btn(pyxel.KEY_UP):
+        player["y"] -= player["speed"]
+
+    if pyxel.btn(pyxel.KEY_DOWN):
+        player["y"] += player["speed"]
+    if pyxel.btn(pyxel.KEY_Q):
+        pyxel.quit()
 
     # リンゴの落下
     for apple in apples:
@@ -48,21 +72,34 @@ def update():
             # 当たった場合の処理
             apple["alive"] = False
             score += apple["score"]
-    
+
+        
 
     # 生きているリンゴ(alive = True)だけを集めて新しいリストを作る
     new_apples = [] # 新しいリストを用意
     for apple in apples:
         if apple["alive"]: # もしリンゴが生きていたら
             new_apples.append(apple) # 新しいリストに追加
+                # 新しいリンゴを追加する
+                
+    
+        
     
     # 元のリストを新しいリストで上書き
     apples = new_apples
 
-
-
+    if player["x"] < 0:
+        player["x"] = 0
+    if player["x"] > pyxel.width - player["w"]:
+        player["x"] = pyxel.width - player["w"]
+    if player["y"] < 0:
+        player["y"] = 0
+    if player["y"] > pyxel.height - player["h"]:
+        player["y"] = pyxel.height - player["h"]
+    if timer <= 0:
+        timer = 0
 def draw():
-    pyxel.cls(0)
+    pyxel.cls(3)
     for apple in apples:
         if apple["alive"]:
             pyxel.rect(apple["x"], apple["y"], 10, 10, 8)
@@ -70,8 +107,19 @@ def draw():
             apple["y"] = 10
             apple["alive"] = True
             pyxel.rect(apple["x"], apple["y"], 10, 10, 8)
-    
-    pyxel.rect(player["x"], player["y"], player["w"], player["h"], 5)
+
+    pyxel.blt(player["x"], player["y"], 0, 0, 0, player["w"], player["h"], 0)
+    # pyxel.rect(player["x"], player["y"], player["w"], player["h"], 5)
     pyxel.text(200, 10, f"Score: {score}", 7)
+    pyxel.text(200, 20, f"Time: {timer}", 7)
+    if timer <= 0:
+        if score >= 360:
+            pyxel.text(100, 100, "You Win!", 7)
+            pyxel.text(100, 110, f"Final Score: {score}", 7)
+        else:
+            pyxel.text(100, 100, "Game Over", 7)
+            pyxel.text(100, 110, f"Final Score: {score}", 7)
+
+    pyxel.text(15, 15, "Exit early by pressing the Q key", 7)
 
 pyxel.run(update, draw)
