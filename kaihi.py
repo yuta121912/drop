@@ -1,4 +1,5 @@
 import pyxel
+import random
 
 pyxel.init(250, 200, title="apples")
 pyxel.load("my_drop_game.pyxres")
@@ -9,7 +10,7 @@ apples = [
 
 player = {"x": 10, "y": pyxel.height - 25, "w": 15, "h": 20, "speed": 4}
 timer = 1200
-Remaininglives = 3
+Remaininglives = 6
 # 当たり3判定を調べる関数
 def is_hit(player, apple):
     if(player["x"] < apple["x"] + 10 and
@@ -26,7 +27,8 @@ def update():
     if timer <= 0:
         return
     if Remaininglives <= 0:
-        pyxel.text(100, 10, "Game Over", 7)
+        Remaininglives = 0
+        pyxel.text(100, 100, "Game Over", 7)
         return
     timer -= 1
     
@@ -34,7 +36,7 @@ def update():
         new_apple = {
             "x": pyxel.rndi(0, pyxel.width - 10),
             "y": 0,
-            "speed": pyxel.rndf(4, 11),
+            "speed": pyxel.rndf(5, 11),
             "Remaininglives": 1,
             "alive": True
         }
@@ -72,7 +74,7 @@ def update():
             
             # 当たった場合の処理
             apple["alive"] = False
-            Remaininglives -= 1
+            Remaininglives -= random.randint(1, 2)
 
         
 
@@ -111,7 +113,7 @@ def draw():
 
     pyxel.blt(player["x"], player["y"], 0, 0, 0, player["w"], player["h"], 0)
     # pyxel.rect(player["x"], player["y"], player["w"], player["h"], 5)
-    pyxel.text(200, 10, f"Remaininglives: {Remaininglives}", 7)
+    pyxel.text(50, 50, f"Remaininglives: {Remaininglives}", 1)
     pyxel.text(200, 20, f"Time: {timer}", 7)
     if Remaininglives <= 0:
             pyxel.text(100, 100, "Game Over", 7)
