@@ -3,13 +3,13 @@ import pyxel
 pyxel.init(250, 200, title="apples")
 pyxel.load("my_drop_game.pyxres")
 apples = [
-    {"x": 30, "y": 10, "speed": 1, "score": 10, "alive": True},
-    {"x": 80, "y": 20, "speed": 1.5, "score": 10, "alive": True}
+    {"x": 30, "y": 10, "speed": 5, "Remaininglives": 1, "alive": True},
+    {"x": 80, "y": 20, "speed": 4, "Remaininglives": 1, "alive": True}
 ]
 
 player = {"x": 10, "y": pyxel.height - 25, "w": 15, "h": 20, "speed": 4}
-timer = 1200
-score = 0
+timer = 1000
+Remaininglives = 3
 
 # 当たり判定を調べる関数
 def is_hit(player, apple):
@@ -22,19 +22,20 @@ def is_hit(player, apple):
         return False
 
 def update():
-    global apples, score, timer
+    global apples, timer, Remaininglives
 
     if timer <= 0:
         return
-            
+    if Remaininglives <= 0:
+        return        
     timer -= 1
     
-    if timer % 30 == 0:
+    if timer % 7 == 0:
         new_apple = {
             "x": pyxel.rndi(0, pyxel.width - 10),
             "y": 0,
-            "speed": pyxel.rndf(1, 3),
-            "score": 10,
+            "speed": pyxel.rndf(4, 11),
+            "Remaininglives": 1,
             "alive": True
         }
         apples.append(new_apple)
@@ -67,11 +68,9 @@ def update():
             apple["alive"] = False
         
         # リンゴとプレイヤーの衝突判定
-        if(is_hit(player, apple)):
-            
-            # 当たった場合の処理
+        if apple["alive"] and is_hit(player, apple):
             apple["alive"] = False
-            score += apple["score"]
+            Remaininglives -= apple["Remaininglives"]
 
         
 
@@ -99,6 +98,8 @@ def update():
     if timer <= 0:
         timer = 0
 def draw():
+    if Remaininglives <= 0:
+            pyxel.text(100, 100, "Game Over", 7)
     pyxel.cls(3)
     for apple in apples:
         if apple["alive"]:
@@ -110,15 +111,15 @@ def draw():
 
     pyxel.blt(player["x"], player["y"], 0, 0, 0, player["w"], player["h"], 0)
     # pyxel.rect(player["x"], player["y"], player["w"], player["h"], 5)
-    pyxel.text(200, 10, f"Score: {score}", 7)
+    pyxel.text(20, 30, f"Remaininglives: {Remaininglives}", 1)
     pyxel.text(200, 20, f"Time: {timer}", 7)
     if timer <= 0:
-        if score >= 320:
+        if Remaininglives >= 1:
             pyxel.text(100, 100, "You Win!", 7)
-            pyxel.text(100, 110, f"Final Score: {score}", 7)
+            pyxel.text(100, 110, f"Final Remaininglives: {Remaininglives}", 7)
         else:
             pyxel.text(100, 100, "Game Over", 7)
-            pyxel.text(100, 110, f"Final Score: {score}", 7)
+            pyxel.text(100, 110, f"Final Remaininglives: {Remaininglives}", 7)
 
     pyxel.text(15, 15, "Exit early by pressing the Q key", 7)
 
