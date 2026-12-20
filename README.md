@@ -11,7 +11,7 @@ https://kitao.dev/pyxel/launcher/?run=yuta121912.drop.drop_game_sample
 
              回避ゲーム追加
 
-残機：3
+残機：6
 タイマーが0になったらゲームクリア
 残機が0になるとゲームオーバー
 
