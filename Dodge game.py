@@ -11,6 +11,8 @@ apples = [
 player = {"x": 10, "y": pyxel.height - 25, "w": 15, "h": 20, "speed": 4}
 timer = 1200
 Remaininglives = 6
+
+particles = []
 # 当たり3判定を調べる関数
 def is_hit(player, apple):
     if(player["x"] < apple["x"] + 10 and
@@ -22,7 +24,7 @@ def is_hit(player, apple):
         return False
 
 def update():
-    global apples, Remaininglives, timer
+    global apples, Remaininglives, timer, particles
 
     if timer <= 0:
         return
@@ -70,11 +72,22 @@ def update():
             apple["alive"] = False
         
         # リンゴとプレイヤーの衝突判定
-        if(is_hit(player, apple)):
+        if is_hit(player, apple):
             
             # 当たった場合の処理
             apple["alive"] = False
             Remaininglives -= random.randint(1, 2)
+
+    
+    # 爆発の粒子を作る
+            for i in range(15):
+                particles.append({
+                    "x": apple["x"] + 5,
+                    "y": apple["y"] + 5,
+                    "vx": random.uniform(-3, 3),
+                    "vy": random.uniform(-3, 3),
+                    "life": 15
+                })
 
         
 
@@ -101,8 +114,20 @@ def update():
         player["y"] = pyxel.height - player["h"]
     if timer <= 0:
         timer = 0
+
+    # 粒子を動かす
+    for p in particles:
+        p["x"] += p["vx"]
+        p["y"] += p["vy"]
+        p["life"] -= 1
+
+    particles = [p for p in particles if p["life"] > 0]
+    
 def draw():
     pyxel.cls(3)
+    # 爆発エフェクト
+    for p in particles:
+        pyxel.circ(p["x"], p["y"], 2, 8)
     for apple in apples:
         if apple["alive"]:
             pyxel.rect(apple["x"], apple["y"], 10, 10, 8)
