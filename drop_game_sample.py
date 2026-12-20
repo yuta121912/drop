@@ -7,7 +7,7 @@ apples = [
     {"x": 80, "y": 20, "speed": 1.5, "score": 10, "alive": True}
 ]
 
-player = {"x": 10, "y": pyxel.height - 25, "w": 15, "h": 20, "speed": 3}
+player = {"x": 10, "y": pyxel.height - 25, "w": 15, "h": 20, "speed": 4}
 timer = 1200
 score = 0
 
@@ -49,11 +49,11 @@ def update():
         player["x"] -= player["speed"]
 
 
-    if pyxel.btn(pyxel.KEY_UP):
-        player["y"] -= player["speed"]
+    # if pyxel.btn(pyxel.KEY_UP):
+        # player["y"] -= player["speed"]
 
-    if pyxel.btn(pyxel.KEY_DOWN):
-        player["y"] += player["speed"]
+    # if pyxel.btn(pyxel.KEY_DOWN):
+        # player["y"] += player["speed"]
     if pyxel.btn(pyxel.KEY_Q):
         pyxel.quit()
 
@@ -113,7 +113,7 @@ def draw():
     pyxel.text(200, 10, f"Score: {score}", 7)
     pyxel.text(200, 20, f"Time: {timer}", 7)
     if timer <= 0:
-        if score >= 360:
+        if score >= 320:
             pyxel.text(100, 100, "You Win!", 7)
             pyxel.text(100, 110, f"Final Score: {score}", 7)
         else:
