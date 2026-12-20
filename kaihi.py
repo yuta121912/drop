@@ -25,14 +25,16 @@ def update():
 
     if timer <= 0:
         return
-            
+    if Remaininglives <= 0:
+        pyxel.text(100, 10, "Game Over", 7)
+        return
     timer -= 1
     
-    if timer % 30 == 0:
+    if timer % 7 == 0:
         new_apple = {
             "x": pyxel.rndi(0, pyxel.width - 10),
             "y": 0,
-            "speed": pyxel.rndf(1, 3),
+            "speed": pyxel.rndf(4, 11),
             "Remaininglives": 1,
             "alive": True
         }
@@ -111,6 +113,10 @@ def draw():
     # pyxel.rect(player["x"], player["y"], player["w"], player["h"], 5)
     pyxel.text(200, 10, f"Remaininglives: {Remaininglives}", 7)
     pyxel.text(200, 20, f"Time: {timer}", 7)
+    if Remaininglives <= 0:
+            pyxel.text(100, 100, "Game Over", 7)
+            return
+    
     if timer <= 0:
         if Remaininglives >= 1:
             pyxel.text(100, 100, "You Win!", 7)
