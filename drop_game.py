@@ -15,7 +15,7 @@ apples = [
 player = {"x": 10, "y": pyxel.height - 25, "w": 15, "h": 20, "speed": 4}
 timer = 1000
 score = 0
-
+game_state = "title"
 # 当たり判定を調べる関数
 def is_hit(player, apple):
     if(player["x"] < apple["x"] + 10 and
@@ -34,10 +34,20 @@ def is_hit(player,bomb ):
         return True
     else:
         return False
-
 def update():
-    global apples, bombs, timer, score
+    global apples, bombs, timer, score, game_state
 
+    # タイトル画面の処理
+    if game_state == "title":
+        if pyxel.btnp(pyxel.KEY_RETURN):
+            game_state = "playing"
+        return
+
+    # ゲーム中の処理
+    if score < 0:
+        score = 0
+
+    # ゲーム終了    
     if timer <= 0:
         return
     timer -= 1
@@ -151,8 +161,25 @@ def update():
         player["y"] = pyxel.height - player["h"]
     if timer <= 0:
         timer = 0
+
 def draw():
     pyxel.cls(1)
+
+    # タイトル画面
+    if game_state == "title":
+
+        # タイトル
+        pyxel.text(100, 50, "DROP GAME", 10)
+
+        # リンゴ
+        pyxel.circ(125, 90, 12, 8)
+        pyxel.rect(124, 75, 3, 6, 4)
+
+        # スタート案内
+        pyxel.text(75, 130, "PRESS ENTER TO START", 7)
+
+
+        return
     pyxel.rect(70, 0, 100, 200, 3)
     pyxel.rect(70, 178, 100, 20, 9)
     for apple in apples:
@@ -166,7 +193,7 @@ def draw():
 
     for bomb in bombs:
         if bomb["alive"]:
-            pyxel.rect(bomb["x"], bomb["y"], 11, 11, 6)
+            pyxel.rect(bomb["x"], bomb["y"], 11, 11, 13)
         else:
              bomb["y"] = 10
              bomb["alive"] = True
@@ -182,7 +209,7 @@ def draw():
     
     
     if timer <= 0:
-        if score >= 790:
+        if score >= 750:
             pyxel.text(100, 100, "You Win!", 7)
             pyxel.text(100, 110, f"Final Score: {score}", 7)
         else:
