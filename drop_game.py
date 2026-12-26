@@ -12,7 +12,7 @@ apples = [
     {"x": 80, "y": 20, "speed": 4, "score": 10, "alive": True}
 ]
 
-player = {"x": 10, "y": pyxel.height - 25, "w": 15, "h": 20, "speed": 4}
+player = {"x": 10, "y": pyxel.height - 25, "w": 15, "h": 20, "speed": 5}
 timer = 1000
 score = 0
 game_state = "title"
@@ -209,12 +209,12 @@ def draw():
     
     
     if timer <= 0:
-        if score >= 750:
-            pyxel.text(100, 100, "You Win!", 7)
-            pyxel.text(100, 110, f"Final Score: {score}", 7)
+        if score >= 770:
+            pyxel.text(100, 100, "YOU WIN!", 7)
+            pyxel.text(100, 120, f"Final Score: {score}", 7)
         else:
-            pyxel.text(100, 100, "Game Over", 7)
-            pyxel.text(100, 110, f"Final Score: {score}", 7)
+            pyxel.text(100, 100, "GAME OVER", 7)
+            pyxel.text(100, 120, f"Final Score: {score}", 7)
 
     pyxel.text(15, 15, "Exit early by pressing the Q key", 7)
 
