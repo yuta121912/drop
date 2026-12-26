@@ -4,13 +4,14 @@ import random
 pyxel.init(250, 200, title="apples")
 pyxel.load("my_drop_game.pyxres")
 apples = [
-    {"x": 30, "y": 10, "speed": 1, "Remaininglives": 1, "alive": True},
-    {"x": 80, "y": 20, "speed": 1.5, "Remaininglives": 1, "alive": True}
+    {"x": 30, "y": 10, "speed": 1, "score": 1, "alive": True},
+    {"x": 80, "y": 20, "speed": 1.5, "score": 1, "alive": True}
 ]
 
 player = {"x": 10, "y": pyxel.height - 25, "w": 15, "h": 20, "speed": 4}
 timer = 1200
 Remaininglives = 6
+score = 0
 
 particles = []
 # 当たり3判定を調べる関数
@@ -76,7 +77,7 @@ def update():
             
             # 当たった場合の処理
             apple["alive"] = False
-            Remaininglives -= random.randint(1, 2)
+            Remaininglives -= 1
 
     
     # 爆発の粒子を作る
@@ -126,8 +127,8 @@ def update():
 def draw():
     pyxel.cls(3)
     # 爆発エフェクト
-    for p in particles:
-        pyxel.circ(p["x"], p["y"], 2, 8)
+    # for p in particles:
+    #     pyxel.circ(p["x"], p["y"], 2, 8)
     for apple in apples:
         if apple["alive"]:
             pyxel.rect(apple["x"], apple["y"], 10, 10, 8)
@@ -138,19 +139,19 @@ def draw():
 
     pyxel.blt(player["x"], player["y"], 0, 0, 0, player["w"], player["h"], 0)
     # pyxel.rect(player["x"], player["y"], player["w"], player["h"], 5)
-    pyxel.text(50, 50, f"Remaininglives: {Remaininglives}", 1)
+    pyxel.text(50, 50, f"Remaining Lives: {Remaininglives}", 1)
     pyxel.text(200, 20, f"Time: {timer}", 7)
     if Remaininglives <= 0:
             pyxel.text(100, 100, "Game Over", 7)
             return
     
     if timer <= 0:
-        if Remaininglives >= 1:
+        if Remaininglives >= 320:
             pyxel.text(100, 100, "You Win!", 7)
-            pyxel.text(100, 110, f"Final Remaininglives: {Remaininglives}", 7)
+            pyxel.text(100, 110, f"Final Remaining Lives: {Remaininglives}", 7)
         else:
             pyxel.text(100, 100, "Game Over", 7)
-            pyxel.text(100, 110, f"Final Remaininglives: {Remaininglives}", 7)
+            pyxel.text(100, 110, f"Final Remaining Lives: {Remaininglives}", 7)
 
     pyxel.text(15, 15, "Exit early by pressing the Q key", 7)
 
