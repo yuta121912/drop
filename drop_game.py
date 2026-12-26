@@ -34,8 +34,25 @@ def is_hit(player,bomb ):
         return True
     else:
         return False
+def restart():
+    global apples, bombs, timer, score, game_state
+
+    apples = []
+    bombs = []
+    timer = 1000
+    score = 0
+    game_state = "title"
+
+    player["x"] = 10
+    player["y"] = pyxel.height - 25
+    
 def update():
     global apples, bombs, timer, score, game_state
+    # Qキーでタイトル画面に戻る
+    if pyxel.btnp(pyxel.KEY_Q):
+        restart()
+        return
+
 
     # タイトル画面の処理
     if game_state == "title":
