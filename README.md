@@ -6,8 +6,9 @@
     りんごが無限にでてくる(AIに相談)
     時間制限
     上下移動
-
-https://kitao.dev/pyxel/launcher/?run=yuta121912.drop.drop_game
+    爆弾追加
+    フィーバータイム追加
+https://kitao.dev/pyxel/launcher/?run=yuta121912%2Fdrop%2Fmain%2Fdrop_game&gamepad=enabled
 
              回避ゲーム追加
 
