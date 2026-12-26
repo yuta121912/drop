@@ -1,4 +1,4 @@
-　　　　　　　ドロップゲーム
+　　　　　　　**ドロップゲーム**
 追加：
    - タイマー
    - プレイヤーが枠外に行かないようにする。
@@ -10,7 +10,9 @@
    - フィーバータイム追加
 - https://kitao.dev/pyxel/launcher/?run=yuta121912%2Fdrop%2Fmain%2Fdrop_game&gamepad=enabled
 
-|   a  |   
+# あああ / ## aa / ### iiii  
+
+~~torikesi~~
              
              
              回避ゲーム追加
