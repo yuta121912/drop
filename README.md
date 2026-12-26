@@ -7,7 +7,7 @@
     時間制限
     上下移動
 
-https://kitao.dev/pyxel/launcher/?run=yuta121912.drop.drop_game_sample
+https://kitao.dev/pyxel/launcher/?run=yuta121912.drop.drop_game
 
              回避ゲーム追加
 
@@ -15,4 +15,4 @@ https://kitao.dev/pyxel/launcher/?run=yuta121912.drop.drop_game_sample
 タイマーが0になったらゲームクリア
 残機が0になるとゲームオーバー
 
-https://kitao.dev/pyxel/launcher/?run=yuta121912.drop.Dodge%20games
+https://kitao.dev/pyxel/launcher/?run=yuta121912.drop.Dodge
